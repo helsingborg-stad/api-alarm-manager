@@ -143,8 +143,9 @@ abstract class PostManager
         $meta = array();
         $post['post_status'] = $this->post_status;
 
-        // Get the default class variables and set it's keys to forbiddenKeys
-        $defaultData    = get_class_vars(get_class($this));
+        // Only the base class properties are config. Properties declared on
+        // subclasses (e.g. post_title) are data and must be saved.
+        $defaultData    = get_class_vars(self::class);
         $forbiddenKeys  = array_keys($defaultData);
 
         $data = array_filter(get_object_vars($this), function ($item) use ($forbiddenKeys) {
