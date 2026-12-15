@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "bdbde48600be995c6401703db6efaba8",
+    "content-hash": "5cbcf96db569cfd149101670fa397843",
     "packages": [
         {
             "name": "helsingborg-stad/acf-export-manager",
@@ -135,20 +135,20 @@
         },
         {
             "name": "helsingborg-stad/wpservice",
-            "version": "2.0.8",
+            "version": "3.0.1",
             "source": {
                 "type": "git",
                 "url": "https://github.com/helsingborg-stad/wpservice.git",
-                "reference": "5fa494bbb8ac3a8ca8e969715772bb35424df9cc"
+                "reference": "3886dab3c9ac8e28616181dfc08ccf0f13e1e07d"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/helsingborg-stad/wpservice/zipball/5fa494bbb8ac3a8ca8e969715772bb35424df9cc",
-                "reference": "5fa494bbb8ac3a8ca8e969715772bb35424df9cc",
+                "url": "https://api.github.com/repos/helsingborg-stad/wpservice/zipball/3886dab3c9ac8e28616181dfc08ccf0f13e1e07d",
+                "reference": "3886dab3c9ac8e28616181dfc08ccf0f13e1e07d",
                 "shasum": ""
             },
             "require": {
-                "php": "^8.2"
+                "php": "8.2 - 8.5"
             },
             "require-dev": {
                 "helsingborg-stad/phpcs": "^0.3.5",
@@ -178,9 +178,10 @@
             "description": "Simplifies WordPress integration by providing a centralized WpService that exposes global WordPress functions in a streamlined manner. Simplify your development workflow and enhance WordPress integration with ease.",
             "support": {
                 "issues": "https://github.com/helsingborg-stad/wpservice/issues",
-                "source": "https://github.com/helsingborg-stad/wpservice/tree/2.0.8"
+                "source": "https://github.com/helsingborg-stad/wpservice/tree/3.0.1"
             },
-            "time": "2024-11-22T10:51:26+00:00"
+            "time": "2026-12-14T12:41:22+00:00",
+            "published-time": "2026-12-14T12:41:27+00:00"
         },
         {
             "name": "paragonie/constant_time_encoding",
@@ -2725,7 +2726,7 @@
     "prefer-stable": false,
     "prefer-lowest": false,
     "platform": {
-        "php": ">=8.2"
+        "php": ">=8.2 <8.6"
     },
     "platform-dev": {},
     "plugin-api-version": "2.11.0"

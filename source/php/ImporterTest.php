@@ -9,8 +9,37 @@ use PHPUnit\Framework\TestCase;
 use WpService\Implementations\FakeWpService;
 use WpService\WpService;
 
+function __($text, $domain = 'default')
+{
+    return $text;
+}
+
 class ImporterTest extends TestCase
 {
+    public function testAlertEmailsSiteAdministrator()
+    {
+        if (!defined('HOUR_IN_SECONDS')) {
+            define('HOUR_IN_SECONDS', 3600);
+        }
+
+        $wpService = new FakeWpService([
+            'getTransient' => false,
+            'getBloginfo'  => 'admin@example.org',
+            'wpMail'       => true,
+            'setTransient' => true,
+        ]);
+        $importer  = new Importer($this->getRemoteFileHandlerMock(), '', '', $wpService);
+
+        $importer->alertSiteAdmin();
+
+        $this->assertSame([['admin_email']], $wpService->methodCalls['getBloginfo']);
+        $this->assertSame('admin@example.org', $wpService->methodCalls['wpMail'][0][0]);
+        $this->assertSame(
+            [['api-alarm-manager-alerted-import', true, 12 * HOUR_IN_SECONDS]],
+            $wpService->methodCalls['setTransient']
+        );
+    }
+
     #[TestDox("imports do not archive remote files")]
     public function testImportsDoNotArchiveRemoteFiles()
     {
