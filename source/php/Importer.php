@@ -272,7 +272,7 @@ class Importer
 
         if ($alerted != true) {
             $this->wpService->wpMail(
-                $this->wpService->bloginfo('admin_email'),
+                $this->wpService->getBloginfo('admin_email'),
                 __("Alarm manager: Could not ", 'api-alarm-manager') . $type,
                 __(
                     "Alarm manager could not execute the last action with success. Action may be required to resolve this issue.",
